@@ -9,8 +9,14 @@
 #include <BLE2902.h>
 #if __has_include("config.h")
 #include "config.h"
-#else
+#elif __has_include("config.example.h")
 #include "config.example.h"
+#else
+// Defaults keep this sketch compilable when the .ino is copied on its own.
+// Change LIGHT_PIN or ACTIVE_LOW here if your LED/relay uses different wiring.
+constexpr uint8_t LIGHT_PIN = 2;
+constexpr bool ACTIVE_LOW = false;
+constexpr char DEVICE_NAME[] = "Luma Light";
 #endif
 
 constexpr char SERVICE_UUID[] = "e47d0001-7fc6-4e1a-a851-08dd89b4c135";

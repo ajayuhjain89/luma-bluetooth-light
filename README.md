@@ -20,7 +20,7 @@ ESP32-S2 has no Bluetooth. Some ESP32-C3/S3 boards have an addressable built-in 
 
 1. Install **Arduino IDE** and the **esp32 by Espressif Systems** board package (3.x).
 2. Open `firmware/luma/luma.ino` in Arduino IDE and select your exact ESP32 board and USB port.
-3. Copy `firmware/luma/config.example.h` to `firmware/luma/config.h`. Set `LIGHT_PIN` and `ACTIVE_LOW` for your hardware. Leaving the example unchanged also works for the default GPIO 2 LED.
+3. The sketch works by itself with the default GPIO 2 LED setting, even if you copy only the `.ino` into a new Arduino sketch folder. For different hardware, copy `firmware/luma/config.example.h` to `firmware/luma/config.h` in the same folder as the `.ino`, then set `LIGHT_PIN` and `ACTIVE_LOW`. You can also edit the fallback defaults near the top of the `.ino` if using it alone.
 4. Upload. Open Serial Monitor at **115200 baud** to see “Luma ready”. The board advertises as **Luma Light**.
 
 The output starts off and turns off when the browser disconnects. It also switches off when the chosen timer expires. Only one Bluetooth controller should connect at a time. The example BLE service does not require pairing or a passkey, so use it in your own controlled space; add authenticated BLE pairing before using it in a shared/public space.
