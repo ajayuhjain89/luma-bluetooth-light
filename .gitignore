@@ -4,3 +4,4 @@ node_modules/
 artifacts/
 *.zip
 firmware/luma/config.h
+.vercel
