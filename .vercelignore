@@ -1,0 +1,6 @@
+sources/
+AGENTS.md
+artifacts/
+tests/
+firmware/
+*.zip

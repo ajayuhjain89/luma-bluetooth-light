@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171815">
+  <meta name="description" content="A little light. A different atmosphere. Control your ESP32 light directly over Bluetooth with Luma.">
+  <title>Luma — A little light, a different atmosphere.</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/fonts/cormorant.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-bluetooth" viewBox="0 0 24 24"><path d="m7 7 10 10-5 4V3l5 4L7 17"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v9m-5-7a8 8 0 1 0 10 0"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-11v1"/></symbol>
+  </svg>
+  <div class="page-shell">
+    <header class="header">
+      <a class="wordmark" href="/" aria-label="Luma home">luma<span class="brand-spark">✳</span></a>
+      <div class="header-caption">PERSONAL LIGHTING, BEAUTIFULLY SIMPLE.</div>
+      <button id="connection-button" class="connection-pill"><span class="status-dot"></span><span id="connection-label">Connect your light</span><svg class="icon"><use href="#i-bluetooth"/></svg></button>
+    </header>
+    <main>
+      <div class="section-label"><span class="tiny-line"></span>YOUR SPACE, IN A NEW LIGHT<span class="section-number">01 / THE LIGHT</span></div>
+      <div class="main-grid">
+        <section class="intro" aria-labelledby="page-title">
+          <div class="eyebrow"><svg class="icon"><use href="#i-sun"/></svg> A LITTLE LIGHT GOES A LONG WAY</div>
+          <h1 id="page-title">Set the mood.<br>Make it <em>yours.</em></h1>
+          <p class="intro-copy">The smallest change can transform your space.<br class="desktop-break"> A softer evening. A brighter moment. One touch away.</p>
+          <section class="control-card" aria-labelledby="control-title">
+            <div class="control-top"><span class="overline">YOUR LIGHT</span><span id="device-badge" class="device-badge">BLUETOOTH</span></div>
+            <div class="power-row">
+              <div><h2 id="control-title">A little atmosphere.</h2><p id="power-description">Connect to bring your light to life.</p></div>
+              <button id="power-toggle" class="power-toggle" role="switch" aria-checked="false" aria-label="Turn light on" disabled><span class="toggle-thumb"><svg class="icon"><use href="#i-power"/></svg></span></button>
+            </div>
+            <div class="card-divider"></div>
+            <div class="timer-heading"><div><svg class="icon"><use href="#i-clock"/></svg><span>Let it wind down</span></div><span id="timer-note">AUTO-OFF</span></div>
+            <div class="timer-options" role="group" aria-label="Automatic switch-off timer">
+              <button data-minutes="0" class="timer-option selected" aria-pressed="true">Stay on</button>
+              <button data-minutes="15" class="timer-option" aria-pressed="false">15 min</button>
+              <button data-minutes="30" class="timer-option" aria-pressed="false">30 min</button>
+              <button data-minutes="60" class="timer-option" aria-pressed="false">1 hour</button>
+            </div>
+            <div class="control-bottom"><span id="control-status"><span class="status-dot"></span>Waiting for your light</span><span id="power-word">OFF</span></div>
+          </section>
+          <div class="demo-line"><span id="demo-caption">A feel for the experience, before you connect.</span><button id="demo-button">Explore demo <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+        </section>
+        <section class="light-stage" aria-label="Animated visualization of your light">
+          <div class="stage-top"><span>THE EVERYDAY, ILLUMINATED.</span><svg class="icon"><use href="#i-sun"/></svg></div>
+          <div class="stage-ambient"></div>
+          <div class="stage-ring ring-one"></div><div class="stage-ring ring-two"></div>
+          <span class="stage-coordinate coordinate-top">L / 01</span>
+          <div class="lamp-art">
+            <svg class="lamp" viewBox="0 0 600 640" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="shade" x1="178" y1="130" x2="419" y2="320" gradientUnits="userSpaceOnUse"><stop stop-color="#e7d6b7"/><stop offset=".3" stop-color="#c4ae87"/><stop offset=".68" stop-color="#ad9570"/><stop offset="1" stop-color="#e5d3b2"/></linearGradient>
+                <linearGradient id="rim" x1="155" y1="330" x2="440" y2="330" gradientUnits="userSpaceOnUse"><stop stop-color="#89704d"/><stop offset=".2" stop-color="#decaa6"/><stop offset=".5" stop-color="#f5e3bc"/><stop offset=".8" stop-color="#d0b587"/><stop offset="1" stop-color="#89704d"/></linearGradient>
+                <linearGradient id="stem" x1="291" y1="335" x2="308" y2="335" gradientUnits="userSpaceOnUse"><stop stop-color="#806c50"/><stop offset=".4" stop-color="#d5bf94"/><stop offset=".7" stop-color="#a8906b"/><stop offset="1" stop-color="#66583f"/></linearGradient>
+                <linearGradient id="base" x1="220" y1="559" x2="382" y2="590" gradientUnits="userSpaceOnUse"><stop stop-color="#a28a64"/><stop offset=".3" stop-color="#d3bd96"/><stop offset="1" stop-color="#756144"/></linearGradient>
+                <radialGradient id="pool"><stop stop-color="#e2bb70" stop-opacity=".42"/><stop offset="1" stop-color="#e2bb70" stop-opacity="0"/></radialGradient>
+                <radialGradient id="inside"><stop stop-color="#fff3c4"/><stop offset="1" stop-color="#d4b16e"/></radialGradient>
+                <pattern id="pleats" width="10" height="240" patternUnits="userSpaceOnUse"><path d="M1 0v240" stroke="#624b2f" stroke-opacity=".12"/><path d="M3 0v240" stroke="#f8eacf" stroke-opacity=".18"/></pattern>
+                <filter id="blur"><feGaussianBlur stdDeviation="16"/></filter>
+                <filter id="shadow"><feGaussianBlur stdDeviation="7"/></filter>
+              </defs>
+              <ellipse cx="300" cy="589" rx="130" ry="14" fill="#000" opacity=".45" filter="url(#shadow)"/>
+              <ellipse class="lamp-pool" cx="300" cy="568" rx="260" ry="66" fill="url(#pool)"/>
+              <path class="lamp-beam" d="M184 331h232l124 235H59l125-235Z" fill="url(#pool)" filter="url(#blur)"/>
+              <rect x="292" y="297" width="16" height="274" rx="7" fill="url(#stem)"/>
+              <ellipse cx="300" cy="574" rx="82" ry="19" fill="url(#base)"/>
+              <path d="M218 573v7c0 13 37 23 82 23s82-10 82-23v-7c-9 15-34 21-82 21s-73-6-82-21Z" fill="#806b4a"/>
+              <ellipse cx="300" cy="573" rx="81" ry="18" stroke="#d3bd96" stroke-opacity=".5"/>
+              <path d="M256 565c16-5 30-7 44-7s28 2 44 7" stroke="#ede0bd" stroke-opacity=".25"/>
+              <path d="M229 162c2-16 34-25 71-25s69 9 71 25l78 163c0 17-67 31-149 31s-149-14-149-31l78-163Z" fill="url(#shade)"/>
+              <path d="M229 162c2-16 34-25 71-25s69 9 71 25l78 163c0 17-67 31-149 31s-149-14-149-31l78-163Z" fill="url(#pleats)"/>
+              <ellipse cx="300" cy="159" rx="71" ry="15" fill="#9a835e"/>
+              <ellipse cx="300" cy="157" rx="66" ry="11" fill="#b59c75"/>
+              <ellipse cx="300" cy="327" rx="149" ry="30" fill="url(#rim)"/>
+              <ellipse cx="300" cy="326" rx="138" ry="22" fill="#6e5b3b"/>
+              <ellipse class="lamp-inner" cx="300" cy="326" rx="137" ry="22" fill="url(#inside)"/>
+              <path d="M300 328v18" stroke="#d1ba8c" stroke-width="16"/>
+              <path d="M151 324c0 17 67 31 149 31s149-14 149-31" stroke="#e6d1a8" stroke-width="2"/>
+              <path d="M371 161 447 322M229 161l-76 161" stroke="#f7e7c7" stroke-opacity=".3"/>
+            </svg>
+          </div>
+          <div class="stage-caption"><div><span class="overline">A MOMENT OF</span><h2 id="scene-title">Quiet possibility.</h2></div><span id="scene-indicator" class="scene-indicator"><span class="status-dot"></span>LIGHT OFF</span></div>
+          <div class="stage-bottom"><span>DESIGNED FOR YOUR EVERYDAY.</span><span id="scene-mode">BLUETOOTH CONTROL</span></div>
+        </section>
+      </div>
+      <section class="details-strip" aria-label="Light details">
+        <div class="detail-item"><span class="detail-index">01</span><div><span class="overline">THE CONNECTION</span><p><svg class="icon"><use href="#i-bluetooth"/></svg>Direct. Nearby. Bluetooth.</p></div></div>
+        <div class="detail-item"><span class="detail-index">02</span><div><span class="overline">THE DEVICE</span><p id="detail-device">Your ESP32, reimagined.</p></div></div>
+        <div class="detail-item"><span class="detail-index">03</span><div><span class="overline">THE PHILOSOPHY</span><p>Less effort. More atmosphere.</p></div></div>
+      </section>
+    </main>
+    <footer><span>luma <span class="footer-divider">/</span> LIGHT, WITH INTENTION.</span><button id="help-button">A note on connecting <svg class="icon"><use href="#i-arrow"/></svg></button></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden><svg class="icon"><use href="#i-info"/></svg><span id="toast-text"></span><button id="dismiss-toast" aria-label="Dismiss message"><svg class="icon"><use href="#i-close"/></svg></button></div>
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-top"><span class="overline">GOOD TO KNOW</span><button id="close-help" class="icon-button" aria-label="Close connection guide"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <h2 id="help-title">Let’s make a connection.</h2>
+    <p>Keep your ESP32 nearby and powered on. Turn on your phone or computer’s Bluetooth, then select <strong>Luma Light</strong> from the device picker.</p>
+    <ol><li>Upload the included Luma firmware to your ESP32.</li><li>Open this site in Chrome on Android, or Chrome / Edge on a supported desktop.</li><li>Tap “Connect your light”, choose your device, and switch it on.</li></ol>
+    <div class="dialog-note">Safari, Firefox, and iPhone browsers don’t support this Bluetooth connection. The light turns off when Bluetooth disconnects. Demo mode only animates this page.</div>
+    <button id="help-done" class="solid-button">Got it <svg class="icon"><use href="#i-check"/></svg></button>
+  </dialog>
+  <noscript><p class="noscript">Enable JavaScript to connect to your Bluetooth light.</p></noscript>
+</body>
+</html>
